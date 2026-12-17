@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROUTER_LINE: str = "I'm not dying. I'm holding my breath until the movie ends, because I have seen your watchlist."
 CHAR_LIMITS: tuple[int, int] = (1, 280)
+OUTPUT_FILENAME: str = "entry.txt"
 
 
 def build_entry(text: str | None = None) -> str:
@@ -44,7 +45,7 @@ def write_entry(out_dir: str | os.PathLike[str]) -> Path:
     entry = build_entry()
     target_dir = Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
-    out_path = target_dir / "entry.txt"
+    out_path = target_dir / OUTPUT_FILENAME
     out_path.write_bytes(entry.encode("utf-8"))
     return out_path
 
